@@ -11,28 +11,20 @@ void fastio() {
   std::cin.tie(nullptr);
 }
 
-// read and solve per input
+// The number of the player who clicks on their button first depends on c
 
 namespace solve {
   using namespace std;
   void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a;
-    for (int i{0}; i < n; ++i) {
-      int x{};
-      cin >> x;
-      // i is safety check
-      if (i && a.back() > x) {
-	a.push_back(1);
-      }
-      a.push_back(x);
+    int a{}, b{}, c{};
+    cin >> a >> b >> c;
+    if (c % 2 == 0) {
+      cout << ((a > b) ? "First" : "Second");
+      cout << "\n";
+    } else {
+      cout << ((b > a) ? "Second" : "First");
+      cout << "\n";
     }
-    cout << a.size() << "\n";
-    for (auto x : a) {
-      cout << x << " ";
-    }
-    cout << "\n";
   }
 }
 
