@@ -11,29 +11,32 @@ void fastio() {
   std::cin.tie(nullptr);
 }
 
-// linear scan for min adjacent diff, (diff / 2) + 1 ops
+// spam modulos and use a lot of math :D (i have no idea)
 
 namespace solve {
   using namespace std;
   void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a(n);
-    for (auto &x : a) {
-      cin >> x;
-    }
-    int min_diff{INT_MAX};
-    for (int i{0}; i < n - 1; ++i) {
-      if (a[i] > a[i + 1]) {
-        cout << "0" << "\n";
-	return;
+    int n{}, k{}, x{};
+    cin >> n >> k >> x;
+    if (x != 1) {
+      cout << "YES" << "\n";
+      cout << n << "\n";
+      for (int i = 0; i < n; ++i) {
+	cout << 1 << (i == n - 1 ? "" : " ");
       }
-      int diff{a[i + 1] - a[i]};
-      if (diff < min_diff) {
-	min_diff = diff;
+      cout << "\n";
+    } else if (k == 1 || (k == 2 && n % 2 == 1)) {
+      cout << "NO" << "\n";
+    } else {
+      cout << "YES" << "\n";
+      const int count{n / 2};
+      cout << count << "\n";
+      cout << (n % 2 == 1 ? 3 : 2);
+      for (int i{0}; i < count - 1; ++i) {
+	cout << " " << 2;
       }
+      cout << "\n";
     }
-    cout << (min_diff / 2) + 1 << "\n";
   }
 }
 
