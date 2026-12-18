@@ -11,19 +11,26 @@ void fastio() {
   std::cin.tie(nullptr);
 }
 
-// The number of the player who clicks on their button first depends on c
+// summing everything works but this also works 
 
 namespace solve {
   using namespace std;
   void problem() {
-    int a{}, b{}, c{};
-    cin >> a >> b >> c;
-    if (c % 2 == 0) {
-      cout << ((a > b) ? "First" : "Second");
-      cout << "\n";
+    int n{}, even{}, odd{};
+    cin >> n;
+    for (int i{0}; i < n; ++i) {
+      int temp{};
+      cin >> temp;
+      if (temp % 2 == 0) {
+	even += temp;
+      } else {
+	odd += temp;
+      }
+    }
+    if ((even % 2 == 0 && odd % 2 == 0) || (even % 2 != 0 && odd % 2 != 0)) {
+      cout << "YES" << "\n";
     } else {
-      cout << ((b > a) ? "Second" : "First");
-      cout << "\n";
+      cout << "NO" << "\n";
     }
   }
 }
