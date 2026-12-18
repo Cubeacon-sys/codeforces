@@ -11,31 +11,17 @@ void fastio() {
   std::cin.tie(nullptr);
 }
 
-// spam modulos and use a lot of math :D (i have no idea)
+// was stupid only took two jumps if x is not divisible by k
 
 namespace solve {
   using namespace std;
   void problem() {
-    int n{}, k{}, x{};
-    cin >> n >> k >> x;
-    if (x != 1) {
-      cout << "YES" << "\n";
-      cout << n << "\n";
-      for (int i = 0; i < n; ++i) {
-	cout << 1 << (i == n - 1 ? "" : " ");
-      }
-      cout << "\n";
-    } else if (k == 1 || (k == 2 && n % 2 == 1)) {
-      cout << "NO" << "\n";
+    int x{}, k{};
+    cin >> x >> k;
+    if (x % k != 0) {
+      cout << 1 << "\n" << x << "\n";
     } else {
-      cout << "YES" << "\n";
-      const int count{n / 2};
-      cout << count << "\n";
-      cout << (n % 2 == 1 ? 3 : 2);
-      for (int i{0}; i < count - 1; ++i) {
-	cout << " " << 2;
-      }
-      cout << "\n";
+      cout << 2 << "\n" << 1 << " " << x - 1 << "\n";
     }
   }
 }
