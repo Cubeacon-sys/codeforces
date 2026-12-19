@@ -11,18 +11,21 @@ void fastio() {
   std::cin.tie(nullptr);
 }
 
-// was stupid only took two jumps if x is not divisible by k
+// god please look for invariants
 
 namespace solve {
   using namespace std;
   void problem() {
-    int x{}, k{};
-    cin >> x >> k;
-    if (x % k != 0) {
-      cout << 1 << "\n" << x << "\n";
-    } else {
-      cout << 2 << "\n" << 1 << " " << x - 1 << "\n";
+    int n{};
+    cin >> n;
+    vector<int> a(n);
+    for (auto &x : a) {
+      cin >> x;
     }
+    for (int i{0}; i < n; ++i) {
+      cout << n + 1 - a[i] << " ";
+    }
+    cout << "\n";
   }
 }
 
