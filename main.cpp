@@ -11,21 +11,18 @@ void fastio() {
   std::cin.tie(nullptr);
 }
 
-// god please look for invariants
-
 namespace solve {
   using namespace std;
   void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a(n);
-    for (auto &x : a) {
-      cin >> x;
+    ll n{}, k{};
+    cin >> n >> k;
+    for (int i{0}; i < 2; ++i) {
+      if (n - i * k >= 0 && (n - i * k) % 2 == 0) {
+        cout << "YES\n";
+        return;
+      }
     }
-    for (int i{0}; i < n; ++i) {
-      cout << n + 1 - a[i] << " ";
-    }
-    cout << "\n";
+    cout << "NO\n";
   }
 }
 
@@ -40,6 +37,5 @@ int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
       solve::problem();
     }
   }
-
   return 0;
 }
