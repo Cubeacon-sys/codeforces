@@ -14,15 +14,24 @@ void fastio() {
 namespace solve {
   using namespace std;
   void problem() {
-    ll n{}, k{};
-    cin >> n >> k;
-    for (int i{0}; i < 2; ++i) {
-      if (n - i * k >= 0 && (n - i * k) % 2 == 0) {
-        cout << "YES\n";
-        return;
-      }
+    int n{}, res{};
+    cin >> n;
+    vector<int> a(n);
+    for (auto &x : a) {
+      cin >> x;
     }
-    cout << "NO\n";
+    if (n == 1) {
+      res = a[0];
+      cout << res << "\n";
+      return;
+    }
+    for (int i{0}; i < n; ++i) {
+      res ^= a[i];
+    }
+    if (n % 2 == 0 && res != 0) {
+      res = -1;
+    }
+    cout << res << "\n";
   }
 }
 
