@@ -14,29 +14,12 @@ void fastio() {
 namespace solve {
   using namespace std;
   void problem() {
-    int n{}, twos{};
+    string n{};
     cin >> n;
-    vector<int> a;
-    for (int i{0}; i < n; ++i) {
-      int temp{};
-      cin >> temp;
-      if (temp == 2) {
-	twos++;
-      }
-      a.push_back(temp);
-    }
-    int lTwo{};
-    for (int k{1}; k <= n - 1; ++k) {
-      if (a[k - 1] == 2) {
-	lTwo++;
-      }
-      int rTwo = twos - lTwo;
-      if (abs(rTwo - lTwo) == 0) {
-        cout << k << "\n";
-        return;
-      }
-    }
-    cout << -1 << "\n";
+    int d{(int)n.length()};
+    int f{n[0] - '0'};
+    int ans{9 * (d - 1) + f};
+    cout << ans << endl;
   }
 }
 
