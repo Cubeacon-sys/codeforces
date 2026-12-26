@@ -14,28 +14,28 @@ void fastio() {
 // The number of the player who clicks on their button first depends on c
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int a{}, b{}, c{};
-    cin >> a >> b >> c;
-    if (c % 2 == 0) {
-      cout << ((a > b) ? "First" : "Second");
-      cout << "\n";
-    } else {
-      cout << ((b > a) ? "Second" : "First");
-      cout << "\n";
-    }
+using namespace std;
+void problem() {
+  int a{}, b{}, c{};
+  cin >> a >> b >> c;
+  if (c % 2 == 0) {
+    cout << ((a > b) ? "First" : "Second");
+    cout << "\n";
+  } else {
+    cout << ((b > a) ? "Second" : "First");
+    cout << "\n";
   }
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

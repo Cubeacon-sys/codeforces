@@ -15,49 +15,49 @@ void fastio() {
 // into b; since c[j] > b[i], c[j] can never divide b[i].
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a(n);
-    for (auto &x : a) {
-      cin >> x;
-    }
-    sort(a.begin(), a.end());
-    if (a.back() == a[0]) {
-      cout << "-1" << "\n";
-      return;
-    }
-    vector<int> b;
-    vector<int> c;
-    int mx{a.back()};
-    for (auto x : a) {
-      if (x == mx) {
-	c.push_back(x);
-      } else {
-	b.push_back(x);
-      }
-    }
-    cout << b.size() << " " << c.size() << "\n";
-    for (auto x : b) {
-      cout << x << " ";
-    }
-    cout << "\n";
-    for (auto x : c) {
-      cout << x << " ";
-    }
-    cout << "\n";
+using namespace std;
+void problem() {
+  int n{};
+  cin >> n;
+  vector<int> a(n);
+  for (auto &x : a) {
+    cin >> x;
   }
+  sort(a.begin(), a.end());
+  if (a.back() == a[0]) {
+    cout << "-1" << "\n";
+    return;
+  }
+  vector<int> b;
+  vector<int> c;
+  int mx{a.back()};
+  for (auto x : a) {
+    if (x == mx) {
+      c.push_back(x);
+    } else {
+      b.push_back(x);
+    }
+  }
+  cout << b.size() << " " << c.size() << "\n";
+  for (auto x : b) {
+    cout << x << " ";
+  }
+  cout << "\n";
+  for (auto x : c) {
+    cout << x << " ";
+  }
+  cout << "\n";
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

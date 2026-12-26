@@ -14,29 +14,29 @@ void fastio() {
 // god please look for invariants
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a(n);
-    for (auto &x : a) {
-      cin >> x;
-    }
-    for (int i{0}; i < n; ++i) {
-      cout << n + 1 - a[i] << " ";
-    }
-    cout << "\n";
+using namespace std;
+void problem() {
+  int n{};
+  cin >> n;
+  vector<int> a(n);
+  for (auto &x : a) {
+    cin >> x;
   }
+  for (int i{0}; i < n; ++i) {
+    cout << n + 1 - a[i] << " ";
+  }
+  cout << "\n";
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

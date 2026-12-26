@@ -12,40 +12,40 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{};
-    long long cnt{};
-    cin >> n;
-    vector<pair<long long, long long>> a(n);
-    for (int i : range(0, n)) {
-      cin >> a[i].first;
-      a[i].second = i + 1;
-    }
+using namespace std;
+void problem() {
+  int n{};
+  long long cnt{};
+  cin >> n;
+  vector<pair<long long, long long>> a(n);
+  for (int i : range(0, n)) {
+    cin >> a[i].first;
+    a[i].second = i + 1;
+  }
 
-    sort(a.begin(), a.end());
-    for (int i : range(0, n)) {
-      for (int j : range(i + 1, n)) {
-        if (a[i].first * a[j].first > 2 * n) {
-	  break;
-        }
-        if (a[i].first * a[j].first == a[i].second + a[j].second) {
-	  cnt++;
-        }
+  sort(a.begin(), a.end());
+  for (int i : range(0, n)) {
+    for (int j : range(i + 1, n)) {
+      if (a[i].first * a[j].first > 2 * n) {
+        break;
+      }
+      if (a[i].first * a[j].first == a[i].second + a[j].second) {
+        cnt++;
       }
     }
-    println("{}", cnt);
   }
+  println("{}", cnt);
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

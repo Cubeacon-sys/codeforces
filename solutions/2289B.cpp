@@ -12,39 +12,39 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{}, k{};
-    cin >> n >> k;
-    vector<int> a(n);
-    for (auto &x : a) {
-      cin >> x;
-    }
-    int w{n - k + 1};
-    int ans{};
-    int cons{};
-    for (int i : range(0, n)) {
-      if (i > 0 && a[i] == a[i - 1]) {
-	cons++;
-      } else
-        cons = 1;
-
-      if (cons >= w) {
-	ans++;
-      }
-    }
-    println("{}", ans);
+using namespace std;
+void problem() {
+  int n{}, k{};
+  cin >> n >> k;
+  vector<int> a(n);
+  for (auto &x : a) {
+    cin >> x;
   }
-}
+  int w{n - k + 1};
+  int ans{};
+  int cons{};
+  for (int i : range(0, n)) {
+    if (i > 0 && a[i] == a[i - 1]) {
+      cons++;
+    } else
+      cons = 1;
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+    if (cons >= w) {
+      ans++;
+    }
+  }
+  println("{}", ans);
+}
+} // namespace solve
+
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

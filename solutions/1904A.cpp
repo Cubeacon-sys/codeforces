@@ -25,27 +25,27 @@ std::set<std::pair<ll, ll>> getSquare(ll x, ll y, ll a, ll b) {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int a{}, b{}, xk{}, yk{}, xq{}, yq{};
-    cin >> a >> b >> xk >> yk >> xq >> yq;
-    auto king{getSquare(xk, yk, a, b)};
-    auto queen{getSquare(xq, yq, a, b)};
-    vector<pair<ll, ll>> res;
-    set_intersection(king.begin(), king.end(), queen.begin(), queen.end(),
-                     back_inserter(res));
-    cout << res.size() << "\n";
-  }
+using namespace std;
+void problem() {
+  int a{}, b{}, xk{}, yk{}, xq{}, yq{};
+  cin >> a >> b >> xk >> yk >> xq >> yq;
+  auto king{getSquare(xk, yk, a, b)};
+  auto queen{getSquare(xq, yq, a, b)};
+  vector<pair<ll, ll>> res;
+  set_intersection(king.begin(), king.end(), queen.begin(), queen.end(),
+                   back_inserter(res));
+  cout << res.size() << "\n";
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

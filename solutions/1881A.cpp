@@ -14,31 +14,31 @@ void fastio() {
 // use string append
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{}, m{};
-    cin >> n >> m;
-    string x, s;
-    cin >> x >> s;
-    
-    for (int i{0}; i < 6; ++i, x.append(x)) {
-      if (x.find(s) != string::npos) {
-        cout << i << "\n";
-	return;
-      } 
-    }
-    cout << "-1" << "\n";
-  }
-}
+using namespace std;
+void problem() {
+  int n{}, m{};
+  cin >> n >> m;
+  string x, s;
+  cin >> x >> s;
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+  for (int i{0}; i < 6; ++i, x.append(x)) {
+    if (x.find(s) != string::npos) {
+      cout << i << "\n";
+      return;
+    }
+  }
+  cout << "-1" << "\n";
+}
+} // namespace solve
+
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

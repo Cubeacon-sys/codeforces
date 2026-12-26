@@ -8,43 +8,42 @@ constexpr bool has_test{true};
 #define static_cast cast
 
 void fastio() {
-        std::ios_base::sync_with_stdio(false);
-        std::cin.tie(NULL);
+  std::ios_base::sync_with_stdio(false);
+  std::cin.tie(NULL);
 }
 
 /* i use kakoune btw */
 
 namespace solve {
-        using namespace std;
-        void problem() {
-                int n{};
-                cin >> n;
-                vector<int> v(n);
-                for (int &in : v) {
-                        cin >> in;
-                }
-                vector<int> a{v};
-                sort(a.begin(), a.end());
-                for (int i : range(0, n)) {
-                        if (v[i] != a[1]) {
-                                println("{}", i + 1);
-                        }
-                }
-       	}
+using namespace std;
+void problem() {
+  int n{};
+  cin >> n;
+  vector<int> v(n);
+  for (int &in : v) {
+    cin >> in;
+  }
+  vector<int> a{v};
+  sort(a.begin(), a.end());
+  for (int i : range(0, n)) {
+    if (v[i] != a[1]) {
+      println("{}", i + 1);
+    }
+  }
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
-        fastio();
-        if (!has_test) {
-                solve::problem();
-        } else {
-                int t{};
-                std::cin >> t;
-                while(t--) {
-                        solve::problem();
-                }
-        }
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
+  fastio();
+  if (!has_test) {
+    solve::problem();
+  } else {
+    int t{};
+    std::cin >> t;
+    while (t--) {
+      solve::problem();
+    }
+  }
 
-        return 0;
+  return 0;
 }
-

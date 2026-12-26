@@ -12,27 +12,27 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a(n - 1);
-    for (auto &x : a) {
-      cin >> x;
-    }
-    int ans{accumulate(a.begin(), a.end(), 0)};
-    cout << -1 * ans << endl;
+using namespace std;
+void problem() {
+  int n{};
+  cin >> n;
+  vector<int> a(n - 1);
+  for (auto &x : a) {
+    cin >> x;
   }
+  int ans{accumulate(a.begin(), a.end(), 0)};
+  cout << -1 * ans << endl;
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

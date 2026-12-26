@@ -14,33 +14,33 @@ void fastio() {
 // use absolute
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a(n);
-    for (auto &x : a) {
-      cin >> x;
-      x = abs(x);
-    }
-    int smallest{a[0]};
-    for (auto &x : a) {
-      if (x < smallest) {
-	smallest = x;
-      }
-    }
-    cout << smallest << "\n";
+using namespace std;
+void problem() {
+  int n{};
+  cin >> n;
+  vector<int> a(n);
+  for (auto &x : a) {
+    cin >> x;
+    x = abs(x);
   }
+  int smallest{a[0]};
+  for (auto &x : a) {
+    if (x < smallest) {
+      smallest = x;
+    }
+  }
+  cout << smallest << "\n";
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

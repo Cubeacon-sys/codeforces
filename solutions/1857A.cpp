@@ -14,35 +14,35 @@ void fastio() {
 // summing everything works but this also works
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{}, even{}, odd{};
-    cin >> n;
-    for (int i{0}; i < n; ++i) {
-      int temp{};
-      cin >> temp;
-      if (temp % 2 == 0) {
-	even += temp;
-      } else {
-	odd += temp;
-      }
-    }
-    if ((even % 2 == 0 && odd % 2 == 0) || (even % 2 != 0 && odd % 2 != 0)) {
-      cout << "YES" << "\n";
+using namespace std;
+void problem() {
+  int n{}, even{}, odd{};
+  cin >> n;
+  for (int i{0}; i < n; ++i) {
+    int temp{};
+    cin >> temp;
+    if (temp % 2 == 0) {
+      even += temp;
     } else {
-      cout << "NO" << "\n";
+      odd += temp;
     }
   }
+  if ((even % 2 == 0 && odd % 2 == 0) || (even % 2 != 0 && odd % 2 != 0)) {
+    cout << "YES" << "\n";
+  } else {
+    cout << "NO" << "\n";
+  }
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

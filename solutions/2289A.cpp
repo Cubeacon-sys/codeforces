@@ -12,22 +12,22 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    ll x{};
-    cin >> x;
-    println("{}", (x % 4 != 2) ? "yes" : "no");
-  }
+using namespace std;
+void problem() {
+  ll x{};
+  cin >> x;
+  println("{}", (x % 4 != 2) ? "yes" : "no");
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

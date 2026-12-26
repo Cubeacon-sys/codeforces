@@ -12,25 +12,25 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    string n{};
-    cin >> n;
-    int d{(int)n.length()};
-    int f{n[0] - '0'};
-    int ans{9 * (d - 1) + f};
-    cout << ans << endl;
-  }
+using namespace std;
+void problem() {
+  string n{};
+  cin >> n;
+  int d{(int)n.length()};
+  int f{n[0] - '0'};
+  int ans{9 * (d - 1) + f};
+  cout << ans << endl;
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

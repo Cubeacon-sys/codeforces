@@ -12,29 +12,29 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    string s{};
-    int cnt{1};
-    cin >> s;
-    if (s.contains("101") || s.contains("010")) {
-      cnt++;
-    }
-    if (s.contains("111") || s.contains("000")) {
-      cnt++;
-    }
-    println("{}", cnt);
+using namespace std;
+void problem() {
+  string s{};
+  int cnt{1};
+  cin >> s;
+  if (s.contains("101") || s.contains("010")) {
+    cnt++;
   }
+  if (s.contains("111") || s.contains("000")) {
+    cnt++;
+  }
+  println("{}", cnt);
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

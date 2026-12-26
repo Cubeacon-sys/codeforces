@@ -12,40 +12,40 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int n{};
-    cin >> n;
-    vector<int> a;
-    vector<int> parity;
-    for (int i{0}; i < n; ++i) {
-      int tmp;
-      cin >> tmp;
-      a.push_back(tmp);
-      if (tmp % 2 == 0) {
-	parity.push_back(0);
-      } else {
-	parity.push_back(1);
-      }
+using namespace std;
+void problem() {
+  int n{};
+  cin >> n;
+  vector<int> a;
+  vector<int> parity;
+  for (int i{0}; i < n; ++i) {
+    int tmp;
+    cin >> tmp;
+    a.push_back(tmp);
+    if (tmp % 2 == 0) {
+      parity.push_back(0);
+    } else {
+      parity.push_back(1);
     }
-    int ans{};
-    for (int i{0}; i < n - 1; ++i) {
-      if (parity[i] == parity[i + 1]) {
-	ans++;
-      }
-    }
-    cout << ans << "\n";
   }
+  int ans{};
+  for (int i{0}; i < n - 1; ++i) {
+    if (parity[i] == parity[i + 1]) {
+      ans++;
+    }
+  }
+  cout << ans << "\n";
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

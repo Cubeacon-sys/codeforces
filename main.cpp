@@ -37,6 +37,7 @@ void problem() {
          << n - 1 << " " << n << "\n";
   }
 }
+} // namespace solve
 
 int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();

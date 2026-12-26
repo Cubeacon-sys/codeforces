@@ -12,26 +12,26 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int a{}, b{}, c{}, d{};
-    cin >> a >> b >> c >> d;
-    if (b <= d && c <= a + d - b) {
-      cout << (d - b) + (a + d - b - c) << "\n";
-    } else {
-      cout << "-1\n";
-    }
+using namespace std;
+void problem() {
+  int a{}, b{}, c{}, d{};
+  cin >> a >> b >> c >> d;
+  if (b <= d && c <= a + d - b) {
+    cout << (d - b) + (a + d - b - c) << "\n";
+  } else {
+    cout << "-1\n";
   }
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

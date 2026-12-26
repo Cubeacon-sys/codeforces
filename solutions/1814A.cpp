@@ -12,28 +12,28 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    ll n{}, k{};
-    cin >> n >> k;
-    for (int i{0}; i < 2; ++i) {
-      if (n - i * k >= 0 && (n - i * k) % 2 == 0) {
-        cout << "YES\n";
-        return;
-      }
+using namespace std;
+void problem() {
+  ll n{}, k{};
+  cin >> n >> k;
+  for (int i{0}; i < 2; ++i) {
+    if (n - i * k >= 0 && (n - i * k) % 2 == 0) {
+      cout << "YES\n";
+      return;
     }
-    cout << "NO\n";
   }
+  cout << "NO\n";
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

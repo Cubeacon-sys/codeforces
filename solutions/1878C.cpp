@@ -12,29 +12,29 @@ void fastio() {
 }
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    ll n{}, k{};
-    ll x{};
-    cin >> n >> k >> x;
-    ll min{k * (k + 1) / 2};
-    ll max{(n * (n + 1) / 2) - ((n - k) * ((n - k) + 1) / 2)};
-    if (x >= min && x <= max) {
-      cout << "YES" << "\n";
-    } else {
-      cout << "NO" << "\n";
-    }
+using namespace std;
+void problem() {
+  ll n{}, k{};
+  ll x{};
+  cin >> n >> k >> x;
+  ll min{k * (k + 1) / 2};
+  ll max{(n * (n + 1) / 2) - ((n - k) * ((n - k) + 1) / 2)};
+  if (x >= min && x <= max) {
+    cout << "YES" << "\n";
+  } else {
+    cout << "NO" << "\n";
   }
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }

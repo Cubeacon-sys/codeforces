@@ -14,26 +14,26 @@ void fastio() {
 // was stupid only took two jumps if x is not divisible by k
 
 namespace solve {
-  using namespace std;
-  void problem() {
-    int x{}, k{};
-    cin >> x >> k;
-    if (x % k != 0) {
-      cout << 1 << "\n" << x << "\n";
-    } else {
-      cout << 2 << "\n" << 1 << " " << x - 1 << "\n";
-    }
+using namespace std;
+void problem() {
+  int x{}, k{};
+  cin >> x >> k;
+  if (x % k != 0) {
+    cout << 1 << "\n" << x << "\n";
+  } else {
+    cout << 2 << "\n" << 1 << " " << x - 1 << "\n";
   }
 }
+} // namespace solve
 
-int main([[maybe_unused]] int argc,[[maybe_unused]] char** argv) {
+int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
   fastio();
   if (!has_test) {
     solve::problem();
   } else {
     int t{};
     std::cin >> t;
-    while(t--) {
+    while (t--) {
       solve::problem();
     }
   }
