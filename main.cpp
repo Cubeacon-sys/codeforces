@@ -14,12 +14,16 @@ void fastio() {
 namespace solve {
   using namespace std;
   void problem() {
-    string n{};
-    cin >> n;
-    int d{(int)n.length()};
-    int f{n[0] - '0'};
-    int ans{9 * (d - 1) + f};
-    cout << ans << endl;
+    ll n{}, k{};
+    ll x{};
+    cin >> n >> k >> x;
+    ll min{k * (k + 1) / 2};
+    ll max{(n * (n + 1) / 2) - ((n - k) * ((n - k) + 1) / 2)};
+    if (x >= min && x <= max) {
+      cout << "YES" << "\n";
+    } else {
+      cout << "NO" << "\n";
+    }
   }
 }
 
