@@ -1,36 +1,35 @@
 #include <bits/stdc++.h>
 
 using ll = long long;
+using ull = unsigned long long;
 using ld = long double;
 constexpr bool has_test{true};
-#define range(x, y) views::iota(x, y)
-#define static_cast cast
 
 void fastio() {
   std::ios_base::sync_with_stdio(false);
-  std::cin.tie(NULL);
+  std::cin.tie(nullptr);
 }
-
-/* i have no idea what's wrong */
 
 namespace solve {
 using namespace std;
 void problem() {
-  const array<char, 3> a = {'y', 'e', 's'};
+  int n{};
+  cin >> n;
   string s;
-  int cnt{};
   cin >> s;
-  transform(s.begin(), s.end(), s.begin(), ::tolower);
-  for (int i : range(0, 3)) {
-    if (s[i] == a[i]) {
-      cnt++;
+  map<char, int> b;
+  for (int i{0}; i < n; ++i) {
+    if (b[s[i]] == 0) {
+      b[s[i]] += 2;
+    } else {
+      b[s[i]]++;
     }
   }
-  if (cnt == 3) {
-    println("YES");
-  } else {
-    println("NO");
+  int sum{};
+  for (auto [c, i] : b) {
+    sum += i;
   }
+  cout << sum << "\n";
 }
 } // namespace solve
 
@@ -45,6 +44,5 @@ int main([[maybe_unused]] int argc, [[maybe_unused]] char **argv) {
       solve::problem();
     }
   }
-
   return 0;
 }

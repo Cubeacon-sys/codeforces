@@ -3,7 +3,7 @@
 using ll = long long;
 using ull = unsigned long long;
 using ld = long double;
-constexpr bool has_test{false};
+constexpr bool has_test{true};
 
 void fastio() {
   std::ios_base::sync_with_stdio(false);
@@ -15,21 +15,14 @@ using namespace std;
 void problem() {
   int n{};
   cin >> n;
-  vector<int> a(n);
-  for (auto &x : a) {
-    cin >> x;
+  string s;
+  cin >> s;
+  sort(s.begin(), s.end());
+  if (s == "Timru") {
+    cout << "YES" << "\n";
+  } else {
+    cout << "NO" << "\n";
   }
-  int best{1};
-  int x{1};
-  for (int i{0}; i < n - 1; ++i) {
-    if (a[i] < a[i + 1]) {
-      x++;
-      best = max(best, x);
-    } else {
-      x = 1;
-    }
-  }
-  cout << best << "\n";
 }
 } // namespace solve
 
