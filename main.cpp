@@ -3,39 +3,33 @@
 using ll = long long;
 using ull = unsigned long long;
 using ld = long double;
-constexpr bool has_test{true};
-#define range(x, y) views::iota(x, y)
+constexpr bool has_test{false};
 
 void fastio() {
   std::ios_base::sync_with_stdio(false);
   std::cin.tie(nullptr);
 }
 
-// a ^ b -> (a ^ b) ^ (a ^ b)
-// = 0
-// a ^ b ^ c -> (a ^ b) ^ (a ^ b) ^ c
-// = 0 ^ 0 ^ c -> 0 ^ (0 ^ c) ^ (0 ^ c)
-// = 0 ^ c ^ c -> 0 ^ (c ^ c) ^ (c ^ c)
-// = 0
-
 namespace solve {
 using namespace std;
 void problem() {
   int n{};
   cin >> n;
-  for (int i{0}; i < n; ++i) {
-    int temp;
-    cin >> temp;
+  vector<int> a(n);
+  for (auto &x : a) {
+    cin >> x;
   }
-  if (n % 2 == 0) {
-    cout << 2 << "\n" << 1 << " " << n << "\n" << 1 << " " << n << "\n";
-  } else {
-    cout << 4 << "\n"
-         << 1 << " " << n - 1 << "\n"
-         << 1 << " " << n - 1 << "\n"
-         << n - 1 << " " << n << "\n"
-         << n - 1 << " " << n << "\n";
+  int best{1};
+  int x{1};
+  for (int i{0}; i < n - 1; ++i) {
+    if (a[i] < a[i + 1]) {
+      x++;
+      best = max(best, x);
+    } else {
+      x = 1;
+    }
   }
+  cout << best << "\n";
 }
 } // namespace solve
 
