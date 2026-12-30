@@ -3,7 +3,7 @@
 using ll = long long;
 using ull = unsigned long long;
 using ld = long double;
-constexpr bool has_test{false};
+constexpr bool has_test{true};
 
 void fastio() {
   std::ios_base::sync_with_stdio(false);
@@ -13,13 +13,21 @@ void fastio() {
 namespace solve {
 using namespace std;
 void problem() {
-  int n{}, cnt{}, x{};
+  int n{};
   cin >> n;
-  while (x <= n) {
-    cnt++;
-    x += ((cnt * (cnt + 1)) / 2);
+  if (n / 2 % 2 != 0) {
+    cout << "NO" << "\n";
+  } else {
+    int x{n / 2};
+    cout << "YES" << "\n";
+    for (int i{1}; i <= x; ++i) {
+      cout << i * 2 << " ";
+    }
+    for (int i{1}; i < x; ++i) {
+      cout << i * 2 - 1 << " ";
+    }
+    cout << 3 * x - 1 << "\n";
   }
-  cout << cnt - 1 << "\n";
 }
 } // namespace solve
 
